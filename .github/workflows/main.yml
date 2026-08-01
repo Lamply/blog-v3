@@ -43,6 +43,8 @@ jobs:
           CN_FONT_SPLIT_PLATFORM: wasm
         run: |-
           pnpm cpx "src/reading/**" src/.vuepress/public/reading
+          pnpm i -D cn-font-split
+          pnpm cn-font-split i default 
           pnpm run docs:build
           > src/.vuepress/dist/.nojekyll
 
