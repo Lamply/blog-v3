@@ -8,4 +8,6 @@
 - [如何处理含nan值的光流图像](https://lamply.github.io/_posts/缺失值处理-202304061755.html) - 做光流图像时容易出现很多噪点，将重采样后变化较大的部分 mask 掉，就可以得到相对可靠但是有缺失值（nan）的图像：
 - [Lamply Blog](https://lamply.github.io/blog.html) - 做一个忠实的记录者，探索应然之事
 - [技术栈](https://lamply.github.io/techstack/) - ---
+- [计算机视觉](https://lamply.github.io/techstack/ComputerVision.html) - 记录一些使用到的计算机视觉算法
+- [Python](https://lamply.github.io/techstack/Python.html) - 人生苦短，我用 Python
 - [PyTorch](https://lamply.github.io/techstack/PyTorch.html) - 人生苦短，我用 PyTorch
