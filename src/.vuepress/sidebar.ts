@@ -13,11 +13,21 @@ export default sidebar({
       expanded: true,
       children: [
         {
+          text: "STEAM",
+          icon: "material-symbols:science",
+          children: ["ComputerVision.md"]
+        },
+        {
           text: "软件框架",
           icon: "fa6-solid:cube",
           // collapsible: true,
           // expanded: true,
           children: ["PyTorch.md"]
+        },
+        {
+          text: "编程语言",
+          icon: "fa6-solid:code",
+          children: ["Python.md"]
         },
       ],
     },

@@ -8,7 +8,7 @@ categories:
   - 底层本体
   - STEM
 tags:
-modified: 2026-07-17T21:36:11+08:00
+modified: 2026-08-01T20:49:11+08:00
 ---
 
 动态计算图框架，根据运行时定义计算，可以在迭代中修改计算图，最终对标量输出节点使用 `.backward()` 实现自动求导并将梯度累积保存在 `.grad` 里。比如，想要知道模型分类不够理想的地方表现在输入图像的哪些区域上，可以这样做：
@@ -80,7 +80,7 @@ $$h_t​=tanh(x_t​W_{ih}^T​+b_{ih}​+h_{t−1}​W_{hh}^T​+b_{hh}​)$$
 torch.nn.RNN(input_size, hidden_size, num_layers=1, batch_first=False)
 ```
 
-![Elman-RNN-architecture](../images/Elman-RNN-architecture.png)
+![Elman-RNN-architecture](../images/Elman-RNN-architecture.webp)
 
 - 注意 `batch_first` 默认为 `False`，也就是说 batch size 在第二位，比如输入是 `[Length,Batch,H_in​]` ，输出是 `[Length,Batch,H_out]`，中间状态为 `[Layer,Batch,H_out]`
 - LSTM 接口也类似，但多了一个中间记忆状态 `c`，参数还有门控的输入、遗忘、输出
@@ -102,7 +102,7 @@ Tensor 包含：
 - `.backward(optional)`：单数据标量不需要参数，否则要指定传过来的梯度 Tensor 作为参数。
   - `retain_graph=False`：默认计算图只反传一次就释放，所以如果计算图有多次利用，则需要将它设为 `True`
 - `.grad_fn`：指向计算该 Tensor 的函数
-- `.to(device)`：送到指定设备（CPU/GPU）上运算，运算需在同一设备，如果不急着使用数据，可以同时对 `pin_memory` 数据设置 `non_blocking=True` 来异步传输数据，更多见 [[#^69d2e9|dataloader]]
+- `.to(device)`：送到指定设备（CPU/GPU）上运算，运算需在同一设备，如果不急着使用数据，可以同时对 `pin_memory` 数据设置 `non_blocking=True` 来异步传输数据，更多见 [[#dataloader]]
 - `.data`：不安全，似乎是隔开反传用的，现用 `.detach()` 替代，返回内存与 Tensor 共享，和直接操操作 Tensor 似乎没什么区别
 
 在使用 CUDA 时，需要对各个参数和缓冲区转成 CUDA 张量 `net.to(device)` 和 `inputs, labels = inputs.to(device), labels.to(device)`，其中 `device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")`。另外，使用 `.cuda()` 也可以达到同样的效果而且速度会快些
@@ -161,7 +161,7 @@ for name,parameters in net.named_parameters():
 ```
 
 ### utils
-`torch.utils.data.dataloader`： ^69d2e9
+`torch.utils.data.dataloader`：
   - `pin_memory=False`：是否使用锁页内存（锁页就是锁定内存页，不让其用于磁盘交换，比如 GPU 显存就无法交换到磁盘，但 CPU 用虚拟内存会可能和磁盘交换）。该标志会将数据加载到锁页内存，从而接下来不需要 CPU 参与就能传输数据到 GPU（GPU 的 DMA 直接从锁页内存拿数据），坏处是可能会出现问题，看系统是否卡住或者 swap 有没爆来决定开不开，而且非锁页内存数据传到锁页内存也需要时间。配合 `Tensor.cuda(non_blocking=True)` 可以实现异步传输，更多见：
 	  - [discuss.pytorch.org](https://discuss.pytorch.org/t/should-we-set-non-blocking-to-true/38234/3?u=lamply)
 	  - [discuss.pytorch.org](https://discuss.pytorch.org/t/guidelines-for-assigning-num-workers-to-dataloader/813/15?u=lamply)
