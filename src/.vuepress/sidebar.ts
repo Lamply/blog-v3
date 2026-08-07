@@ -18,6 +18,11 @@ export default sidebar({
           children: ["ComputerVision.md"]
         },
         {
+          text: "软件",
+          icon: "material-symbols:apps",
+          children: ["Git.md"]
+        },
+        {
           text: "软件框架",
           icon: "fa6-solid:cube",
           // collapsible: true,
@@ -27,7 +32,7 @@ export default sidebar({
         {
           text: "编程语言",
           icon: "fa6-solid:code",
-          children: ["Python.md"]
+          children: ["Python.md", "Shell.md"]
         },
       ],
     },
